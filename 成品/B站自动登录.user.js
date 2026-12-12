@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         B站自动登录 · 多账号轮换
-// @namespace    https://github.com/bz/bili-auto-login
+// @namespace    https://github.com/nguurfg/bili-auto-login
 // @version      1.1.0
 // @description  打开哔哩哔哩自动注入内置账号 Cookie，免扫码直接进入登录态；支持多账号轮换、HttpOnly 冲突自动踢号、失效自动切换、悬浮面板手动换号
 // @author       敝帚
