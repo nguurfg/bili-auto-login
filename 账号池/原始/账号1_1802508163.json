@@ -1,0 +1,89 @@
+{
+  "name": "账号1",
+  "email": "tr.uonghienmai2385+nc5y2wn@gmail.com",
+  "is_new": true,
+  "mid": 1802508163,
+  "access_token": "52b5872679747489ea0de97437f6efc1CjCo6kKSspFPy852FZDEZoJvZ-lOwroS_t1Cdo92b-fHyghukrqYT4LGfCtaUcEbjfkSVnozWW1YRHVRUmZXMGtBOEROMkpzSktBOFM5ZVdqZWxRbzRhQzZfaDJndWc1dTh2amlsUGlJdzNDNy1ERGt3UVRjZWZ0ZmxYYzFTcTdxcVhRYzNiZmlRIIEC",
+  "refresh_token": "acf5a851e52d6aae6a86eb9c1ce83ac1",
+  "fast_login_token": "5b608650b02c91570a1c529f6517cec1",
+  "expires_in": 15552000,
+  "cookie_info": {
+    "cookies": [
+      {
+        "name": "SESSDATA",
+        "value": "a2b70987%2C1812626394%2C9506c1c1CjCo6kKSspFPy852FZDEZoJvZ-lOwroS_t1Cdo92b-fHyghukrqYT4LGfCtaUcEbjfkSVnozWW1YRHVRUmZXMGtBOEROMkpzSktBOFM5ZVdqZWxRbzRhQzZfaDJndWc1dTh2amlsUGlJdzNDNy1ERGt3UVRjZWZ0ZmxYYzFTcTdxcVhRYzNiZmlRIIEC",
+        "http_only": 1,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      },
+      {
+        "name": "bili_jct",
+        "value": "b430c1c274360dfa87e9bd4c8b681c82",
+        "http_only": 0,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      },
+      {
+        "name": "DedeUserID",
+        "value": "1802508163",
+        "http_only": 0,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      },
+      {
+        "name": "DedeUserID__ckMd5",
+        "value": "01f3fa71afeee9e9",
+        "http_only": 0,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      },
+      {
+        "name": "sid",
+        "value": "53lokjcx",
+        "http_only": 0,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      },
+      {
+        "name": "default_sites",
+        "value": "%5B%22CN%22%2C%22OVERSEAS%22%5D",
+        "http_only": 0,
+        "expires": 1804850394,
+        "secure": 0,
+        "same_site": 0
+      }
+    ],
+    "domains": [
+      ".bilibili.com",
+      ".biligame.com",
+      ".bilibili.cn",
+      ".huasheng.cn"
+    ]
+  },
+  "raw": {
+    "code": 0,
+    "message": "OK",
+    "ttl": 1,
+    "data": {
+      "status": 0,
+      "message": "",
+      "url": "",
+      "token_info": {
+        "mid": 1802508163,
+        "access_token": "52b5872679747489ea0de97437f6efc1CjCo6kKSspFPy852FZDEZoJvZ-lOwroS_t1Cdo92b-fHyghukrqYT4LGfCtaUcEbjfkSVnozWW1YRHVRUmZXMGtBOEROMkpzSktBOFM5ZVdqZWxRbzRhQzZfaDJndWc1dTh2amlsUGlJdzNDNy1ERGt3UVRjZWZ0ZmxYYzFTcTdxcVhRYzNiZmlRIIEC",
+        "refresh_token": "acf5a851e52d6aae6a86eb9c1ce83ac1",
+        "fast_login_token": "5b608650b02c91570a1c529f6517cec1",
+        "expires_in": 15552000,
+        "region": "HK",
+        "store_region": "HK"
+      },
+      "is_new": true,
+      "is_tourist": false
+    }
+  }
+}
