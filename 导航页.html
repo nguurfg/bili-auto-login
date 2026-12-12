@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B站自动登录 · 分发中心</title>
+<style>
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --sub: #94a3b8;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --line: #334155;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  background-image: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 70%);
+}
+.header { text-align: center; margin-bottom: 14px; }
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.header p { color: var(--sub); font-size: 1.05rem; line-height: 1.6; }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 44px;
+  padding: 7px 16px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  font-size: 0.86rem;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+.container {
+  display: flex;
+  gap: 30px;
+  max-width: 1000px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: var(--card);
+  border-radius: 16px;
+  padding: 30px;
+  flex: 1;
+  min-width: 300px;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line);
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4); border-color: #475569; }
+.card.recommend {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent), 0 15px 40px rgba(59, 130, 246, 0.18);
+}
+.badge {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background-color: var(--ok);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  display: none;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4);
+}
+.icon { font-size: 3rem; margin-bottom: 18px; }
+.card h2 { font-size: 1.45rem; margin-bottom: 12px; }
+.card p { color: var(--sub); line-height: 1.65; margin-bottom: 20px; font-size: 0.94rem; }
+.card p b { color: var(--text); font-weight: 600; }
+.steps {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  font-size: 0.86rem;
+  color: var(--sub);
+  line-height: 1.9;
+}
+.steps span { color: var(--accent); font-weight: 600; margin-right: 6px; }
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  text-align: center;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+  transition: background-color 0.2s, transform 0.1s, border-color 0.2s;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background-color: var(--accent); color: white; }
+.btn-primary:hover { background-color: var(--accent-hover); }
+.btn-outline { background-color: transparent; color: var(--text); border: 1.5px solid var(--line); font-size: 0.92rem; padding: 11px; }
+.btn-outline:hover { border-color: var(--accent); background-color: rgba(59, 130, 246, 0.08); }
+.alt {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.alt .btn { margin-bottom: 0; font-size: 0.82rem; padding: 9px 6px; }
+.hint { color: #64748b; font-size: 0.78rem; text-align: center; margin-top: 12px; line-height: 1.6; }
+.hint a { color: #64748b; text-decoration: underline; }
+.hint a:hover { color: var(--accent); }
+.footer {
+  margin-top: auto;
+  padding-top: 56px;
+  color: var(--sub);
+  font-size: 0.84rem;
+  text-align: center;
+  line-height: 2;
+}
+.footer a { color: var(--accent); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+.mono {
+  font-family: ui-monospace, 'SF Mono', Consolas, monospace;
+  font-size: 0.78rem;
+  color: #64748b;
+  word-break: break-all;
+}
+.copy {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--sub);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 768px) {
+  body { padding: 28px 14px; }
+  .header h1 { font-size: 1.9rem; }
+  .container { flex-direction: column; align-items: center; gap: 22px; }
+  .card { width: 100%; max-width: 100%; padding: 24px; }
+  .status { margin-bottom: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>B站自动登录</h1>
+  <p>打开哔哩哔哩自动注入账号 Cookie，免扫码直接进入登录态</p>
+</div>
+
+<div class="status">
+  <span class="dot"></span>
+  <span>账号池 26 个 · 每次刷新随机挑一个 · 失效自动切换</span>
+</div>
+
+<div class="container">
+
+  <div class="card" id="pc-card">
+    <div class="badge" id="pc-badge">推荐使用</div>
+    <div class="icon">💻</div>
+    <h2>电脑端 · 360 / Edge / Chrome</h2>
+    <p>装 Tampermonkey 后点安装按钮，浏览器会弹出油猴安装页，确认即可。</p>
+    <div class="steps">
+      <span>第一步</span>安装 <a href="https://www.tampermonkey.net/" target="_blank" rel="noopener" style="color:#60a5fa">Tampermonkey</a><br>
+      <span>第二步</span>点下方按钮安装脚本<br>
+      <span>第三步</span>打开 bilibili.com，左上角出现「号」按钮
+    </div>
+    <a href="https://cdn.jsdelivr.net/gh/nguurfg/bili-auto-login@main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+       class="btn btn-primary" target="_blank" rel="noopener">安装脚本</a>
+    <div class="alt">
+      <a href="https://raw.githubusercontent.com/nguurfg/bili-auto-login/main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+         class="btn btn-outline" target="_blank" rel="noopener">GitHub 原始地址</a>
+      <a href="https://gh-proxy.com/https://raw.githubusercontent.com/nguurfg/bili-auto-login/main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+         class="btn btn-outline" target="_blank" rel="noopener">备用线路</a>
+    </div>
+    <div class="hint">360 安全浏览器必须切到<b>极速模式</b>，兼容模式（IE 内核）不执行油猴脚本</div>
+  </div>
+
+  <div class="card" id="mobile-card">
+    <div class="badge" id="mobile-badge">推荐使用</div>
+    <div class="icon">📱</div>
+    <h2>手机端 · Via</h2>
+    <p>Via 打开脚本直链会自动拦截并弹出安装提示，确认后刷新 B 站即可。</p>
+    <div class="steps">
+      <span>第一步</span>Via 菜单 → 设置 → 脚本，确认开关已开<br>
+      <span>第二步</span>点下方按钮，弹出安装提示时选「安装」<br>
+      <span>第三步</span>打开 bilibili.com，左上角出现「号」按钮
+    </div>
+    <a href="https://cdn.jsdelivr.net/gh/nguurfg/bili-auto-login@main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+       class="btn btn-primary" target="_blank" rel="noopener">Via 直接安装</a>
+    <div class="alt">
+      <a href="https://raw.githubusercontent.com/nguurfg/bili-auto-login/main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+         class="btn btn-outline" target="_blank" rel="noopener">GitHub 原始地址</a>
+      <a href="https://gh-proxy.com/https://raw.githubusercontent.com/nguurfg/bili-auto-login/main/%E6%88%90%E5%93%81/B%E7%AB%99%E8%87%AA%E5%8A%A8%E7%99%BB%E5%BD%95.user.js"
+         class="btn btn-outline" target="_blank" rel="noopener">备用线路</a>
+    </div>
+    <div class="hint">Via 装完脚本后第一次打开 B 站会自动重载一次，属正常现象</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>账号池 <b style="color:#f8fafc">26</b> 个 · 版本 <b style="color:#f8fafc">1.1.0</b> · 默认随机选号，连续两次不会是同一个</p>
+  <p class="mono" id="direct">cdn.jsdelivr.net/gh/nguurfg/bili-auto-login@main/成品/B站自动登录.user.js</p>
+  <button class="copy" id="copyBtn" type="button">复制脚本直链</button>
+  <p style="margin-top:16px"><a href="https://github.com/nguurfg/bili-auto-login" target="_blank" rel="noopener">GitHub 仓库</a> · <a href="https://github.com/nguurfg/bili-auto-login/blob/main/%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9.md" target="_blank" rel="noopener">注意事项</a> · <a href="https://github.com/nguurfg/bili-auto-login/tree/main/%E8%B4%A6%E5%8F%B7%E6%B1%A0/%E5%8E%9F%E5%A7%8B" target="_blank" rel="noopener">账号池</a></p>
+</div>
+
+<script>
+(function () {
+  var ua = navigator.userAgent.toLowerCase();
+  var isMobile = /iphone|ipad|ipod|android|windows phone|mobile/i.test(ua);
+  var pcBadge = document.getElementById('pc-badge');
+  var mobileBadge = document.getElementById('mobile-badge');
+  var pcCard = document.getElementById('pc-card');
+  var mobileCard = document.getElementById('mobile-card');
+  if (isMobile) {
+    mobileBadge.style.display = 'block';
+    mobileCard.className += ' recommend';
+  } else {
+    pcBadge.style.display = 'block';
+    pcCard.className += ' recommend';
+  }
+
+  var link = 'https://cdn.jsdelivr.net/gh/nguurfg/bili-auto-login@main/成品/B站自动登录.user.js';
+  var btn = document.getElementById('copyBtn');
+  btn.onclick = function () {
+    function done() {
+      btn.textContent = '已复制';
+      setTimeout(function () { btn.textContent = '复制脚本直链'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { fallback(); });
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = link;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '复制失败'; }
+      document.body.removeChild(ta);
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
